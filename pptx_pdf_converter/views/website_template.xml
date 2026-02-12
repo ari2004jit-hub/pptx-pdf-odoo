@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="website_template" name="PPTX to PDF Converter">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <h1>PPTX to PDF Converter</h1>
+                <p>Upload your PPTX file and convert it to PDF.</p>
+
+                <t t-if="error">
+                    <div class="alert alert-danger" role="alert">
+                        <t t-out="error"/>
+                    </div>
+                </t>
+
+                <form action="/pptx-to-pdf/convert" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                    <input type="file" name="pptx_file" accept=".pptx" required="required"/>
+                    <br/><br/>
+                    <button type="submit" class="btn btn-primary">
+                        Convert to PDF
+                    </button>
+                </form>
+
+                <div class="mt-3 text-muted">
+                    Max upload size: 25 MB
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
